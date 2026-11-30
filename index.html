@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bajo Control Eventos · Producción integral de eventos 360° (maqueta de propuesta)</title>
+<meta name="description" content="Maqueta de propuesta de sitio web para Bajo Control Eventos: festivales, eventos corporativos y experiencias de marca en Ecuador.">
+<style>
+@font-face{font-family:Archivo;src:url(fuentes/Archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Inter;src:url(fuentes/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fuentes/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(fuentes/IBMPlexMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--escena:#0B0C0E;--panel:#14161A;--linea:#2A2D34;--blanco:#FFFFFF;--humo:#B4B8C0;--senal:#4DFFB0;--tinta:#0B0C0E;
+--disp:Archivo,"Arial Narrow",Arial,sans-serif;--txt:Inter,system-ui,Arial,sans-serif;--mono:Plex,ui-monospace,Consolas,monospace;--g:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#0B0C0E}
+body{background:var(--escena);color:var(--blanco);font:400 16px/1.55 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--senal);outline-offset:3px}
+.mono{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--g)}
+h1,h2,h3{font-family:var(--disp);font-stretch:68%;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.005em}
+h2{font-size:clamp(36px,6vw,76px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;font:600 15px/1 var(--txt);white-space:nowrap}
+.btn.p{background:var(--senal);color:var(--tinta)}
+.btn.s{border:1px solid var(--linea);color:var(--blanco);background:var(--panel)}
+.btn:hover{filter:brightness(1.08)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--senal);box-shadow:0 0 0 4px rgba(77,255,176,.18);flex:none}
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:#0B0C0E;border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--disp);font-stretch:68%;text-transform:uppercase;letter-spacing:.01em}
+.marca i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:var(--blanco);color:var(--tinta);font:800 11px/0.95 var(--disp);font-style:normal;font-stretch:62%;text-align:center}
+.top nav{display:flex;gap:26px;margin-left:auto;font:600 14px/1 var(--txt);color:var(--humo)}
+.top nav a:hover{color:var(--blanco)}
+.tc{color:var(--senal);min-width:104px}
+@media(max-width:900px){.top nav,.tc,.marca span{display:none}.marca{font-size:17px}.top .wrap{gap:12px}.top .btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:14px}}
+/* portada */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,72px);border-bottom:1px solid var(--linea)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
+.estado{display:inline-flex;align-items:center;gap:10px;color:var(--humo);margin-bottom:18px}
+.hero h1{font-size:clamp(52px,7.6vw,112px);line-height:.88;font-stretch:62%}
+.hero h1 em{font-style:normal;color:var(--senal)}
+.hero p{max-width:34em;margin:20px 0 26px;color:var(--humo);font-size:clamp(16px,1.5vw,19px)}
+.hero p b{color:var(--blanco);font-weight:600}
+.acc{display:flex;flex-wrap:wrap;gap:12px}
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(52px,6vw,88px);gap:8px}
+.mosaico img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.m1{grid-column:span 6;grid-row:span 3}.m2,.m3,.m4,.m5{grid-column:span 3;grid-row:span 2}.m2{object-position:50% 30%}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.mosaico{grid-auto-rows:15vw}}
+/* marcas */
+.marcas{border-bottom:1px solid var(--linea);padding:22px 0}
+.marcas .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
+.marcas span.mono{color:var(--humo)}
+.marcas ul{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;font:800 clamp(17px,2vw,22px)/1.1 var(--disp);font-stretch:72%;text-transform:uppercase}
+/* secciones */
+section{padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--linea)}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(24px,4vw,44px)}
+.cab .mono{color:var(--senal);display:block;margin-bottom:12px}
+.cab p{max-width:30em;color:var(--humo)}
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.cifras div{background:var(--escena);padding:26px 22px}
+.cifras b{display:block;font:800 clamp(40px,5.2vw,68px)/.95 var(--disp);font-stretch:68%}
+.cifras span{display:block;margin-top:10px;color:var(--humo);font-size:14px}
+@media(max-width:900px){.cifras{grid-template-columns:repeat(2,1fr)}}
+/* proyectos */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filtros button{min-height:40px;padding:0 16px;border:1px solid var(--linea);border-radius:999px;font:600 14px/1 var(--txt);color:var(--humo);background:var(--panel)}
+.filtros button[aria-pressed=true]{background:var(--blanco);color:var(--tinta);border-color:var(--blanco)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.caso{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--linea);border-radius:4px;overflow:hidden}
+.caso:hover{border-color:var(--humo)}
+.caso figure{aspect-ratio:16/10;overflow:hidden;background:#0B0C0E}
+.caso img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.caso:hover img{transform:scale(1.04)}
+.caso .c{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.caso .mono{color:var(--senal)}
+.caso h3{font-size:28px}
+.caso p{color:var(--humo);font-size:14.5px}
+.caso .ver{margin-top:auto;padding-top:8px;font:600 14px/1 var(--txt)}
+.mas{margin-top:28px;border-top:1px solid var(--linea)}
+.mas li{display:grid;grid-template-columns:150px 1fr 1.4fr;gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--linea);list-style:none;font-size:14.5px}
+.mas li span{color:var(--humo)}.mas li b{font-weight:600}
+@media(max-width:700px){.mas li{grid-template-columns:1fr}}
+/* servicios */
+.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.serv article{background:var(--escena);padding:26px 22px 30px}
+.serv .mono{color:var(--senal)}
+.serv h3{font-size:30px;margin:12px 0 10px}
+.serv p{color:var(--humo);font-size:15px}
+@media(max-width:900px){.serv{grid-template-columns:1fr}}
+/* tecnico */
+.tec{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.tec figure img{width:100%;border-radius:4px}
+.tec figcaption{margin-top:8px;color:var(--humo);font-size:13px}
+.rider{border-top:1px solid var(--linea)}
+.rider div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.rider dt{color:var(--senal)}.rider dd{color:var(--blanco);font-size:15px}.rider dd small{display:block;color:var(--humo);font-size:13px}
+@media(max-width:900px){.tec{grid-template-columns:1fr}.rider div{grid-template-columns:1fr;gap:4px}}
+/* proceso */
+.pasos{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);counter-reset:p}
+.pasos li{list-style:none;background:var(--escena);padding:20px 16px 24px}
+.pasos li::before{counter-increment:p;content:"Q" counter(p,decimal-leading-zero);font:500 12px var(--mono);color:var(--senal);letter-spacing:.08em}
+.pasos b{display:block;font:800 23px/1 var(--disp);font-stretch:68%;text-transform:uppercase;margin:10px 0 8px}
+.pasos span{color:var(--humo);font-size:14px}
+@media(max-width:1000px){.pasos{grid-template-columns:repeat(2,1fr)}}
+/* premio */
+.premio{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.premio img{width:min(300px,70vw);border-radius:4px}
+.premio p{color:var(--humo);max-width:36em;margin-top:14px}
+.premio .equipo{margin-top:22px;display:flex;gap:14px;align-items:center}
+.premio .equipo img{width:150px;height:96px;object-fit:cover;object-position:50% 45%}
+.premio .equipo span{color:var(--humo);font-size:14px;max-width:24em}
+@media(max-width:800px){.premio{grid-template-columns:1fr}}
+/* contacto */
+.contacto{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,64px)}
+.contacto h2 em{font-style:normal;color:var(--senal)}
+.contacto p{color:var(--humo);margin:16px 0 22px;max-width:30em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--panel);border:1px solid var(--linea);border-radius:4px;padding:22px}
+label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.2 var(--txt);color:var(--humo)}
+label.w{grid-column:1/-1}
+.contacto>*,form>*{min-width:0}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--linea);border-radius:4px;background:#0B0C0E;color:var(--blanco);font:400 16px var(--txt)}
+textarea{min-height:88px;resize:vertical}
+form .btn{grid-column:1/-1;justify-content:center}
+form small{grid-column:1/-1;color:var(--humo);font-size:13px}
+@media(max-width:900px){.contacto{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+footer{padding:28px 0 96px;color:var(--humo);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+footer a{color:var(--blanco);text-decoration:underline}
+.fijo{display:none}
+@media(max-width:900px){.fijo{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center;box-shadow:0 8px 30px #0B0C0E}}
+/* ficha */
+dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100vh - 24px);margin:auto;border:1px solid var(--linea);border-radius:6px;background:var(--panel);color:var(--blanco);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(11,12,14,.86)}
+.ficha{display:grid;grid-template-columns:1fr 1fr}
+.ficha figure{background:#0B0C0E;display:grid;place-items:center}
+.ficha img{width:100%;max-height:70vh;object-fit:contain}
+.ficha .t{padding:26px}
+.ficha h3{font-size:40px;margin:10px 0 14px}
+.ficha h4{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--senal);margin:16px 0 6px}
+.ficha p,.ficha li{color:var(--humo);font-size:15px}
+.ficha ul{padding-left:18px}
+.ficha .x{position:sticky;top:10px;float:right;margin:10px;width:44px;height:44px;border-radius:50%;background:var(--blanco);color:var(--tinta);font-size:20px;z-index:2}
+.ficha .btn{margin-top:20px}
+@media(max-width:760px){.ficha{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caso img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#inicio" data-rol="logo" aria-label="Bajo Control Eventos, inicio"><i aria-hidden="true">BAJO<br>CTRL</i>Bajo Control <span style="color:var(--humo)">Eventos</span></a>
+  <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#tecnica">Técnica</a><a href="#proceso">Proceso</a><a href="#nosotros">Nosotros</a></nav>
+  <span class="mono tc" id="tc" aria-hidden="true">00:00:00:00</span>
+  <a class="btn p" href="#contacto">Cotiza tu evento</a>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="mono estado"><span class="dot"></span>Quito · Guayaquil · todo el Ecuador</div>
+    <h1 data-rol="titular">Lo tenemos<br><em>bajo control.</em></h1>
+    <p><b>Producción integral de eventos 360°.</b> Concepto, técnica, montaje, artistas y permisos con un solo equipo: festivales, eventos corporativos y experiencias de marca.</p>
+    <div class="acc"><a class="btn p" href="#contacto" data-rol="cta">Cotiza tu evento</a><a class="btn s" href="#proyectos">Ver proyectos</a></div>
+  </div>
+  <div class="mosaico" aria-label="Eventos producidos por Bajo Control">
+    <img class="m1" data-rol="imagen" src="fotos/grancava_samborondon.jpg" alt="Escenario al aire libre de Gran Cava 2026 con pantallas de Supermaxi">
+    <img class="m2" src="fotos/corona_quito.jpg" alt="Escenario de Corona Sunset Sessions Quito con estrella central de luz">
+    <img class="m3" src="fotos/shotme.jpg" alt="Pantalla curva colgante y haces de luz en la fiesta Shot Me">
+    <img class="m4" src="fotos/megapromo.jpg" alt="Escenario con pantallas LED de la Mega Promo de Supermaxi y Akí">
+    <img class="m5" src="fotos/concierto_rojo.jpg" alt="Público frente a un escenario con estructura y pantallas montado por Bajo Control">
+  </div>
+</div></div>
+
+<div class="marcas"><div class="wrap"><span class="mono">Marcas que nos han confiado su evento</span>
+  <ul><li>Corporación Favorita</li><li>Supermaxi</li><li>Akí</li><li>Corona</li><li>Pilsener Light</li><li>Banco Pichincha · Crisfe</li><li>Ekos</li><li>HealthBird</li></ul>
+</div></div>
+
+<section aria-labelledby="t-cifras"><div class="wrap">
+  <div class="cab"><div><span class="mono">Cue 01 · escala</span><h2 id="t-cifras">Eventos grandes,<br>sin sorpresas</h2></div><p>Cada cifra sale de un proyecto real que montamos y entregamos a tiempo.</p></div>
+  <div class="cifras">
+    <div><b>7.500 m²</b><span>de experiencia en Expo Favorita, con más de 350 proveedores coordinados en menos de 30 días.</span></div>
+    <div><b>+80</b><span>stands coordinados en Gran Cava Supermaxi Quito, una semana después de la edición de Samborondón.</span></div>
+    <div><b>+200</b><span>personas trabajando durante 5 días para Corona Sunset Sessions Quito.</span></div>
+    <div><b>40 × 8 m</b><span>de video mapping integrados con más de 110 m² de pantallas LED en un solo show.</span></div>
+  </div>
+</div></section>
+
+<section id="proyectos" aria-labelledby="t-proy"><div class="wrap">
+  <div class="cab"><div><span class="mono">Cue 02 · proyectos</span><h2 id="t-proy">Del render<br>a la realidad</h2></div><p>Elige un tipo de evento y abre cada proyecto para ver el reto, lo que hicimos y sus cifras.</p></div>
+  <div class="filtros" role="group" aria-label="Filtrar proyectos" id="filtros"></div>
+  <div class="grid" id="grid"></div>
+  <ul class="mas" id="mas" aria-label="Más proyectos"></ul>
+</div></section>
+
+<section id="servicios" aria-labelledby="t-serv"><div class="wrap">
+  <div class="cab"><div><span class="mono">Cue 03 · servicios</span><h2 id="t-serv">Un solo equipo<br>para todo el evento</h2></div><p>Contratas una productora y no seis proveedores: nosotros respondemos por el resultado completo.</p></div>
+  <div class="serv">
+    <article><span class="mono">01</span><h3>Concepto y creatividad</h3><p>Idea del evento, diseño de espacios y renders para aprobar antes de construir.</p></article>
+    <article><span class="mono">02</span><h3>Producción técnica</h3><p>Audio, video, iluminación, pantallas LED, mapping, estructuras y rigging, con operación en vivo.</p></article>
+    <article><span class="mono">03</span><h3>Montaje y ambientación</h3><p>Escenarios, stands, mobiliario y decoración, con montaje y desmontaje en el tiempo acordado.</p></article>
+    <article><span class="mono">04</span><h3>Artistas y show</h3><p>Booking de artistas locales e internacionales, guion técnico y dirección de escenario.</p></article>
+    <article><span class="mono">05</span><h3>Permisos y logística</h3><p>Gestión de permisos, proveedores, accesos, graderíos y personal de campo.</p></article>
+    <article><span class="mono">06</span><h3>Experiencias de marca</h3><p>Activaciones BTL, lanzamientos y ferias, incluida la venta de espacios a marcas participantes.</p></article>
+  </div>
+</div></section>
+
+<section id="tecnica" aria-labelledby="t-tec"><div class="wrap">
+  <div class="cab"><div><span class="mono">Cue 04 · técnica</span><h2 id="t-tec">La técnica<br>es nuestra</h2></div><p>Lo que ya instalamos en eventos reales. La lista completa de equipos se envía con cada cotización.</p></div>
+  <div class="tec">
+    <figure><img src="fotos/equipo_cases.jpg" alt="Equipo técnico de Bajo Control junto a decenas de cajas de equipos con el logo de la empresa" loading="lazy"><figcaption>Equipo técnico y cajas de equipos de Bajo Control antes de un montaje.</figcaption></figure>
+    <dl class="rider">
+      <div><dt class="mono">Video</dt><dd>Pantallas LED pitch 2, curvas y con ángulos de 90° sin separaciones<small>Más de 110 m² en un solo evento</small></dd></div>
+      <div><dt class="mono">Mapping</dt><dd>Proyección de 40 × 8 m con 8 proyectores de 7.000 lúmenes<small>Integrada con las pantallas LED del mismo show</small></dd></div>
+      <div><dt class="mono">Audio</dt><dd>Line array K-Array serie Mugello y audio 360° sobre red Dante<small>Usado en un evento de más de 2.500 personas</small></dd></div>
+      <div><dt class="mono">Luces</dt><dd>Más de 150 luminarias profesionales en un solo montaje<small>Diseño y operación en vivo</small></dd></div>
+      <div><dt class="mono">Rigging</dt><dd>Más de 40 motores de 1 tonelada y estructuras a medida<small>Montajes en carpas de 25 × 50 m</small></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="proceso" aria-labelledby="t-proc"><div class="wrap">
+  <div class="cab"><div><span class="mono">Cue 05 · proceso</span><h2 id="t-proc">Seis pasos,<br>un responsable</h2></div><p>Sabes qué pasa en cada etapa y quién responde, desde la primera llamada hasta el desmontaje.</p></div>
+  <ol class="pasos">
+    <li><b>Brief</b><span>Objetivo, fecha, lugar y presupuesto en una llamada.</span></li>
+    <li><b>Concepto</b><span>Propuesta creativa y renders para aprobar.</span></li>
+    <li><b>Plan técnico</b><span>Planos, equipos, cronograma y permisos.</span></li>
+    <li><b>Montaje</b><span>Estructuras, técnica y ambientación en sitio.</span></li>
+    <li><b>Show</b><span>Operación en vivo y dirección de escenario.</span></li>
+    <li><b>Cierre</b><span>Desmontaje, entrega del lugar y balance.</span></li>
+  </ol>
+</div></section>
+
+<section id="nosotros" aria-labelledby="t-prem"><div class="wrap premio">
+  <img src="fotos/premios_lawa.jpg" alt="Dos trofeos de los Latin American Wedding and MICE Awards 2026 a nombre de Bajo Control Eventos" loading="lazy">
+  <div><span class="mono" style="color:var(--senal)">Cue 06 · reconocimiento</span>
+    <h2 id="t-prem" style="margin-top:12px">Mejor producción técnica 2026</h2>
+    <p>Los Latin American Wedding &amp; MICE Awards premiaron a Bajo Control Eventos como Mejor Producción Técnica para Bodas y Eventos, en Quito y en Ecuador.</p>
+    <div class="equipo"><img src="fotos/favorita_equipo.jpg" alt="Equipo de Bajo Control Eventos en el escenario al cierre de un evento" loading="lazy"><span>Detrás de cada evento hay un equipo completo de producción, técnica y campo.</span></div>
+  </div>
+</div></section>
+
+<section id="contacto" aria-labelledby="t-cont" style="border-bottom:0"><div class="wrap contacto">
+  <div><span class="mono" style="color:var(--senal)">Cue 07 · tu evento</span>
+    <h2 id="t-cont" style="margin-top:12px">Cuéntanos<br>tu evento. <em>Lo demás, bajo control.</em></h2>
+    <p>Llena cuatro datos y te respondemos por WhatsApp con los siguientes pasos. Si prefieres, escríbenos directo.</p>
+    <a class="btn s" href="https://wa.link/3fxbqz" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+  <form id="brief" novalidate>
+    <label>Tipo de evento<select name="tipo"><option>Evento corporativo</option><option>Festival o concierto</option><option>Lanzamiento o activación de marca</option><option>Feria o exposición</option><option>Evento social</option></select></label>
+    <label>Ciudad<input name="ciudad" placeholder="Quito" autocomplete="address-level2"></label>
+    <label>Fecha estimada<input name="fecha" placeholder="Marzo 2027"></label>
+    <label>Asistentes<input name="asistentes" inputmode="numeric" placeholder="500"></label>
+    <label class="w">Qué necesitas<textarea name="detalle" placeholder="Escenario, pantallas, sonido, montaje, artistas…"></textarea></label>
+    <button class="btn p" type="submit">Enviar por WhatsApp</button>
+    <small>Se abre WhatsApp con tu mensaje listo. No guardamos tus datos en esta página.</small>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Maqueta de propuesta preparada por BrandLab AI para Bajo Control Eventos. No es el sitio oficial.</span>
+  <span>Fotos y datos: publicaciones públicas de @bajocontrol_ec. <a href="informe.html">Ver el informe 360 y la auditoría</a></span>
+</div></footer>
+<a class="btn p fijo" href="#contacto">Cotiza tu evento</a>
+
+<dialog id="dlg" aria-labelledby="f-t"><div class="ficha">
+  <figure><img id="f-img" src="" alt=""></figure>
+  <div class="t"><button class="x" id="f-x" aria-label="Cerrar">×</button>
+    <span class="mono" id="f-cat" style="color:var(--senal)"></span><h3 id="f-t"></h3>
+    <h4>El reto</h4><p id="f-reto"></p><h4>Lo que hicimos</h4><ul id="f-hizo"></ul><h4>En cifras</h4><ul id="f-cif"></ul>
+    <a class="btn p" href="#contacto" id="f-cta">Quiero un evento así</a></div>
+</div></dialog>
+
+<script>
+const P=[{"id": "corona-samborondon", "cat": "Festivales", "lugar": "Samborondón", "anio": "2026", "foto": "corona_samborondon", "t": "Corona Sunset Sessions", "alt": "Estrella de luz sobre el escenario de Corona Sunset Sessions en Samborondón", "res": "Un festival desarrollado de principio a fin para Corona.", "reto": "Convertir la idea de la marca en un festival completo, con artistas internacionales y locales.", "hizo": ["Concepto y creatividad", "Producción técnica y de campo", "Booking de artistas internacionales y locales", "Toda la logística del evento"], "cif": ["Festival desarrollado integralmente por Bajo Control"]}, {"id": "corona-quito", "cat": "Festivales", "lugar": "Quito", "anio": "2026", "foto": "corona_quito", "t": "Corona Sunset Sessions Quito", "alt": "Escenario de Corona Sunset Sessions Quito con estrella central y pantallas laterales", "res": "Concepto, montaje, artistas y permisos: un 360 completo.", "reto": "Ejecutar el proyecto completo en Quito, desde la idea hasta los permisos.", "hizo": ["Concepto creativo", "Montaje técnico", "Mobiliario y decoración", "Booking de artistas", "Gestión de permisos y logística"], "cif": ["Más de 200 personas trabajando", "5 días de montaje"]}, {"id": "grancava-quito", "cat": "Ferias y expos", "lugar": "Quito", "anio": "2026", "foto": "grancava_quito", "t": "Gran Cava Supermaxi Quito", "alt": "Escenario con pantallas LED y público en Gran Cava Supermaxi Quito", "res": "Más de 80 stands de vinos, licores y cervezas, una semana después de Samborondón.", "reto": "Repetir la experiencia en Quito apenas una semana después de la primera edición en la costa.", "hizo": ["Coordinación de más de 80 stands", "Decoración y puesta en escena", "Producción técnica"], "cif": ["Más de 80 stands", "Dos eventos consecutivos en dos ciudades", "Edición 2025: más de 65 marcas en 5.000 m²"]}, {"id": "grancava-samborondon", "cat": "Ferias y expos", "lugar": "Samborondón", "anio": "2026", "foto": "grancava_samborondon", "t": "Gran Cava Supermaxi Samborondón", "alt": "Escenario al aire libre de Gran Cava 2026 con pantallas de Supermaxi", "res": "Primera edición en la costa, hecha realidad de principio a fin.", "reto": "Llevar por primera vez a Samborondón la feria de vinos y espirituosos de Supermaxi.", "hizo": ["Concepto y renders", "Comercialización de paquetes para las marcas participantes", "Planificación logística", "Implementación de cada espacio"], "cif": ["Primera edición en Samborondón"]}, {"id": "expo-favorita", "cat": "Corporativos", "lugar": "Quito", "anio": "2026", "foto": "expo_favorita", "t": "Expo Favorita y Convención de la Excelencia", "alt": "Pabellón de Expo Favorita con pantalla colgante y sala de estar roja", "res": "7.500 m² y más de 350 proveedores coordinados en menos de 30 días.", "reto": "Transformar una idea creativa en un evento de gran escala para Corporación Favorita en menos de 30 días.", "hizo": ["Producción general del evento", "Coordinación del montaje y desmontaje de todos los proveedores", "Producción técnica de la convención y de Proveedor del Año"], "cif": ["Más de 7.500 m² de experiencia", "Más de 350 proveedores", "Menos de 30 días"]}, {"id": "megapromo", "cat": "Corporativos", "lugar": "Ecuador", "anio": "2025", "foto": "megapromo", "t": "Mega Promo Supermaxi y Akí", "alt": "Escenario con varias pantallas LED en la Mega Promo de Supermaxi y Akí", "res": "Una experiencia completa para Corporación Favorita, de la creatividad al protocolo.", "reto": "Entregar el evento completo de la Mega Promo con un solo equipo responsable.", "hizo": ["Creatividad y diseño", "Guion técnico y dirección de escenario", "Pantallas LED, audio, iluminación y operación", "Protocolo y coordinación de talentos"], "cif": ["Proyecto entregado de principio a fin"]}, {"id": "shotme", "cat": "Festivales", "lugar": "Ecuador", "anio": "2026", "foto": "shotme", "t": "Fiesta Shot Me", "alt": "Pantalla curva colgante, estructuras y haces de luz sobre el público en la fiesta Shot Me", "res": "Más de 40 motores, pantalla curva de más de 100 m² y audio 360°.", "reto": "Resolver un montaje técnico de gran peso y precisión sobre el público.", "hizo": ["Diseño, coordinación y ejecución técnica", "Pantalla curva colgante", "Sistema de audio 360° con tecnología Dante y line array K-Array"], "cif": ["Más de 40 motores de 1 tonelada", "Más de 100 m² de pantalla curva", "Más de 150 luminarias profesionales"]}, {"id": "noirah", "cat": "Marcas", "lugar": "Ecuador", "anio": "2025", "foto": "noirah", "t": "Noirah Festival · Corona", "alt": "Escenario principal de Noirah Festival con pantallas y público", "res": "Experiencia BTL para Corona y el escenario principal del festival.", "reto": "Hacer visible a Corona dentro del festival y montar su escenario principal.", "hizo": ["Experiencia BTL para Corona", "Diseño del Main Stage", "Producción técnica del Main Stage"], "cif": ["Escenario principal del festival"]}, {"id": "mapping", "cat": "Sociales", "lugar": "Ecuador", "anio": "2026", "foto": "videomapping", "t": "Mapping de 40 × 8 metros", "alt": "Escenario con proyección de video mapping, luces de colores y pantalla LED al frente", "res": "Más de 110 m² de LED integrados con un mapping de 40 × 8 metros.", "reto": "Integrar pantallas LED y proyección en un solo show, algo que no se había hecho antes en ese formato.", "hizo": ["Integración de pantallas LED con video mapping", "Más de 100 luminarias profesionales", "Sistema de audio inmersivo"], "cif": ["Más de 110 m² de pantallas LED", "Proyección de 40 × 8 metros", "8 proyectores de 7.000 lúmenes"]}];
+const MAS=[["Festivales", "Fresh-Tival Pilsener Light", "Producción del festival de Pilsener Light.", "2026"], ["Festivales", "Halloween en Quito", "Más de 2.500 personas, 52 m² de pantallas y 76 luminarias en una carpa de 25 × 50 m.", "2024"], ["Marcas", "Supermaxi, auspiciante de la FEF", "Lanzamiento oficial del auspicio, del render a la ejecución técnica.", "2025"], ["Marcas", "Túnel inmersivo Supermaxi", "Activación en el partido Ecuador vs. Argentina con pantallas LED y estaciones interactivas.", "2025"], ["Marcas", "Lanzamiento de HealthBird", "Locación, catering y producción técnica.", "2025"], ["Corporativos", "Team Banco Pichincha · Crisfe", "Producción del lanzamiento, del montaje a la ejecución.", "2025"], ["Corporativos", "Kumbre de Sostenibilidad de Ekos", "Diseño y ejecución del foyer del segundo piso.", "2026"], ["Corporativos", "El Arte de Ser Imparable", "Producción técnica junto a M Heller Group.", "2026"], ["Ferias y expos", "Expo Skinly (Supermaxi)", "Concepto creativo, montaje técnico, mobiliario, decoración, casting de modelos y pasarela.", "2026"], ["Sociales", "Graduación Colegio José Engling", "Pantallas LED pitch 2, más de 50 luminarias, estructura escénica, accesos y graderíos.", "2026"]];
+const CATS=["Todos","Festivales","Corporativos","Ferias y expos","Marcas","Sociales"];
+const $=s=>document.querySelector(s),grid=$("#grid"),fil=$("#filtros"),dlg=$("#dlg");
+let act="Todos";
+function pinta(){
+  fil.innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===act}">${c}</button>`).join("");
+  grid.innerHTML=P.filter(p=>act==="Todos"||p.cat===act).map(p=>`<button type="button" class="caso" data-id="${p.id}"><figure><img src="fotos/${p.foto}.jpg" alt="${p.alt}" loading="lazy"></figure><span class="c"><span class="mono">${p.cat} · ${p.lugar} · ${p.anio}</span><h3>${p.t}</h3><p>${p.res}</p><span class="ver">Ver proyecto →</span></span></button>`).join("");
+  $("#mas").innerHTML=MAS.filter(m=>act==="Todos"||m[0]===act).map(m=>`<li><span class="mono">${m[0]} · ${m[3]}</span><b>${m[1]}</b><span>${m[2]}</span></li>`).join("");
+}
+fil.addEventListener("click",e=>{const b=e.target.closest("button");if(b){act=b.textContent;pinta()}});
+grid.addEventListener("click",e=>{const b=e.target.closest(".caso");if(!b)return;const p=P.find(x=>x.id===b.dataset.id);
+  $("#f-img").src="fotos/"+p.foto+".jpg";$("#f-img").alt=p.alt;$("#f-cat").textContent=p.cat+" · "+p.lugar+" · "+p.anio;$("#f-t").textContent=p.t;$("#f-reto").textContent=p.reto;
+  $("#f-hizo").innerHTML=p.hizo.map(x=>"<li>"+x+"</li>").join("");$("#f-cif").innerHTML=p.cif.map(x=>"<li>"+x+"</li>").join("");dlg.showModal()});
+$("#f-x").onclick=()=>dlg.close();$("#f-cta").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("#brief").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target),v=k=>(d.get(k)||"").toString().trim();
+  const m=["Hola, quiero cotizar un evento con Bajo Control.","Tipo: "+v("tipo"),v("ciudad")&&"Ciudad: "+v("ciudad"),v("fecha")&&"Fecha: "+v("fecha"),v("asistentes")&&"Asistentes: "+v("asistentes"),v("detalle")&&"Necesito: "+v("detalle")].filter(Boolean).join("\n");
+  window.open("https://wa.me/593967788610?text="+encodeURIComponent(m),"_blank","noopener")});
+const tc=$("#tc"),t0=performance.now(),z=n=>String(n).padStart(2,"0");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)(function r(){const s=(performance.now()-t0)/1000;tc.textContent=z(Math.floor(s/3600))+":"+z(Math.floor(s/60)%60)+":"+z(Math.floor(s)%60)+":"+z(Math.floor(s*25)%25);requestAnimationFrame(r)})();
+pinta();
+</script>
+</body>
+</html>
