@@ -2,231 +2,245 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070A1A">
 <meta name="robots" content="noindex, nofollow">
 <title>Bajo Control Eventos · Producción integral de eventos 360° (maqueta de propuesta)</title>
 <meta name="description" content="Maqueta de propuesta de sitio web para Bajo Control Eventos: festivales, eventos corporativos y experiencias de marca en Ecuador.">
 <style>
-@font-face{font-family:Archivo;src:url(fuentes/Archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Inter;src:url(fuentes/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(fuentes/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Plex;src:url(fuentes/IBMPlexMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--escena:#0B0C0E;--panel:#14161A;--linea:#2A2D34;--blanco:#FFFFFF;--humo:#B4B8C0;--senal:#4DFFB0;--tinta:#0B0C0E;
---disp:Archivo,"Arial Narrow",Arial,sans-serif;--txt:Inter,system-ui,Arial,sans-serif;--mono:Plex,ui-monospace,Consolas,monospace;--g:clamp(16px,4vw,56px)}
+@font-face{font-family:Bodoni;src:url(fuentes/BodoniModa.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fuentes/BodoniModa-Italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Archivo;src:url(fuentes/Archivo.woff2) format("woff2");font-weight:300 700;font-stretch:62% 125%;font-display:swap}
+:root{
+  /* Del logo: cuadro blanco con letra índigo. Champán: el dorado de sus trofeos y de la luz cálida de escenario. */
+  --noche:#070A1A;--indigo:#0E1433;--tinta:#1B2147;--blanco:#FFFFFF;--marfil:#F4EFE6;--niebla:#A9AEC6;--champan:#D9B77A;--pizarra:#4A5072;
+  --linea:rgba(255,255,255,.12);--linea2:rgba(255,255,255,.22);
+  --serif:Bodoni,"Bodoni 72",Didot,Georgia,serif;--sans:Archivo,"Helvetica Neue",Arial,sans-serif;
+  --suave:cubic-bezier(.22,.8,.2,1);--g:clamp(18px,4.4vw,64px);--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:#0B0C0E}
-body{background:var(--escena);color:var(--blanco);font:400 16px/1.55 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;background:#070A1A;color-scheme:dark}
+body{background:var(--noche);color:var(--blanco);font:300 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:lining-nums}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--senal);outline-offset:3px}
-.mono{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--g)}
-h1,h2,h3{font-family:var(--disp);font-stretch:68%;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.005em}
-h2{font-size:clamp(36px,6vw,76px)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;font:600 15px/1 var(--txt);white-space:nowrap}
-.btn.p{background:var(--senal);color:var(--tinta)}
-.btn.s{border:1px solid var(--linea);color:var(--blanco);background:var(--panel)}
-.btn:hover{filter:brightness(1.08)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--senal);box-shadow:0 0 0 4px rgba(77,255,176,.18);flex:none}
-/* barra */
-.top{position:sticky;top:0;z-index:20;background:#0B0C0E;border-bottom:1px solid var(--linea)}
-.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
-.marca{display:flex;align-items:center;gap:10px;font:800 20px/1 var(--disp);font-stretch:68%;text-transform:uppercase;letter-spacing:.01em}
-.marca i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:var(--blanco);color:var(--tinta);font:800 11px/0.95 var(--disp);font-style:normal;font-stretch:62%;text-align:center}
-.top nav{display:flex;gap:26px;margin-left:auto;font:600 14px/1 var(--txt);color:var(--humo)}
-.top nav a:hover{color:var(--blanco)}
-.tc{color:var(--senal);min-width:104px}
-@media(max-width:900px){.top nav,.tc,.marca span{display:none}.marca{font-size:17px}.top .wrap{gap:12px}.top .btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:14px}}
-/* portada */
-.hero{padding:clamp(28px,5vw,64px) 0 clamp(36px,5vw,72px);border-bottom:1px solid var(--linea)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
-.estado{display:inline-flex;align-items:center;gap:10px;color:var(--humo);margin-bottom:18px}
-.hero h1{font-size:clamp(52px,7.6vw,112px);line-height:.88;font-stretch:62%}
-.hero h1 em{font-style:normal;color:var(--senal)}
-.hero p{max-width:34em;margin:20px 0 26px;color:var(--humo);font-size:clamp(16px,1.5vw,19px)}
-.hero p b{color:var(--blanco);font-weight:600}
-.acc{display:flex;flex-wrap:wrap;gap:12px}
-.mosaico{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(52px,6vw,88px);gap:8px}
-.mosaico img{width:100%;height:100%;object-fit:cover;border-radius:3px}
-.m1{grid-column:span 6;grid-row:span 3}.m2,.m3,.m4,.m5{grid-column:span 3;grid-row:span 2}.m2{object-position:50% 30%}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.mosaico{grid-auto-rows:15vw}}
-/* marcas */
-.marcas{border-bottom:1px solid var(--linea);padding:22px 0}
-.marcas .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
-.marcas span.mono{color:var(--humo)}
-.marcas ul{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;font:800 clamp(17px,2vw,22px)/1.1 var(--disp);font-stretch:72%;text-transform:uppercase}
-/* secciones */
-section{padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--linea)}
-.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(24px,4vw,44px)}
-.cab .mono{color:var(--senal);display:block;margin-bottom:12px}
-.cab p{max-width:30em;color:var(--humo)}
-/* cifras */
-.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
-.cifras div{background:var(--escena);padding:26px 22px}
-.cifras b{display:block;font:800 clamp(40px,5.2vw,68px)/.95 var(--disp);font-stretch:68%}
-.cifras span{display:block;margin-top:10px;color:var(--humo);font-size:14px}
-@media(max-width:900px){.cifras{grid-template-columns:repeat(2,1fr)}}
-/* proyectos */
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.filtros button{min-height:40px;padding:0 16px;border:1px solid var(--linea);border-radius:999px;font:600 14px/1 var(--txt);color:var(--humo);background:var(--panel)}
-.filtros button[aria-pressed=true]{background:var(--blanco);color:var(--tinta);border-color:var(--blanco)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.grid{grid-template-columns:1fr}}
-.caso{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--linea);border-radius:4px;overflow:hidden}
-.caso:hover{border-color:var(--humo)}
-.caso figure{aspect-ratio:16/10;overflow:hidden;background:#0B0C0E}
-.caso img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.caso:hover img{transform:scale(1.04)}
-.caso .c{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.caso .mono{color:var(--senal)}
-.caso h3{font-size:28px}
-.caso p{color:var(--humo);font-size:14.5px}
-.caso .ver{margin-top:auto;padding-top:8px;font:600 14px/1 var(--txt)}
-.mas{margin-top:28px;border-top:1px solid var(--linea)}
-.mas li{display:grid;grid-template-columns:150px 1fr 1.4fr;gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--linea);list-style:none;font-size:14.5px}
-.mas li span{color:var(--humo)}.mas li b{font-weight:600}
-@media(max-width:700px){.mas li{grid-template-columns:1fr}}
-/* servicios */
-.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea)}
-.serv article{background:var(--escena);padding:26px 22px 30px}
-.serv .mono{color:var(--senal)}
-.serv h3{font-size:30px;margin:12px 0 10px}
-.serv p{color:var(--humo);font-size:15px}
-@media(max-width:900px){.serv{grid-template-columns:1fr}}
-/* tecnico */
-.tec{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:start}
-.tec figure img{width:100%;border-radius:4px}
-.tec figcaption{margin-top:8px;color:var(--humo);font-size:13px}
-.rider{border-top:1px solid var(--linea)}
-.rider div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linea)}
-.rider dt{color:var(--senal)}.rider dd{color:var(--blanco);font-size:15px}.rider dd small{display:block;color:var(--humo);font-size:13px}
-@media(max-width:900px){.tec{grid-template-columns:1fr}.rider div{grid-template-columns:1fr;gap:4px}}
-/* proceso */
-.pasos{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);counter-reset:p}
-.pasos li{list-style:none;background:var(--escena);padding:20px 16px 24px}
-.pasos li::before{counter-increment:p;content:"Q" counter(p,decimal-leading-zero);font:500 12px var(--mono);color:var(--senal);letter-spacing:.08em}
-.pasos b{display:block;font:800 23px/1 var(--disp);font-stretch:68%;text-transform:uppercase;margin:10px 0 8px}
-.pasos span{color:var(--humo);font-size:14px}
-@media(max-width:1000px){.pasos{grid-template-columns:repeat(2,1fr)}}
-/* premio */
-.premio{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center}
-.premio img{width:min(300px,70vw);border-radius:4px}
-.premio p{color:var(--humo);max-width:36em;margin-top:14px}
-.premio .equipo{margin-top:22px;display:flex;gap:14px;align-items:center}
-.premio .equipo img{width:150px;height:96px;object-fit:cover;object-position:50% 45%}
-.premio .equipo span{color:var(--humo);font-size:14px;max-width:24em}
-@media(max-width:800px){.premio{grid-template-columns:1fr}}
-/* contacto */
-.contacto{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,64px)}
-.contacto h2 em{font-style:normal;color:var(--senal)}
-.contacto p{color:var(--humo);margin:16px 0 22px;max-width:30em}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--panel);border:1px solid var(--linea);border-radius:4px;padding:22px}
-label{display:flex;flex-direction:column;gap:6px;font:600 13px/1.2 var(--txt);color:var(--humo)}
-label.w{grid-column:1/-1}
+:focus-visible{outline:2px solid var(--champan);outline-offset:4px;border-radius:8px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--g)}
+.et{font:500 12px/1.3 var(--sans);font-stretch:88%;letter-spacing:.3em;text-transform:uppercase;color:var(--niebla)}
+.et b{color:var(--champan);font-weight:500;margin-right:.9em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--champan)}
+h2{font-size:clamp(38px,5.2vw,74px)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:transform .35s var(--suave),box-shadow .35s,background-color .35s,border-color .35s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 65%);transform:translateX(-130%);transition:transform .8s var(--suave)}
+.btn:hover{transform:translateY(-2px)}.btn:hover::after{transform:translateX(130%)}
+.btn.p{background:var(--blanco);color:var(--tinta);box-shadow:0 18px 44px rgba(217,183,122,.22),inset 0 -2px 0 rgba(27,33,71,.12)}
+.btn.s{border:1px solid var(--linea2);background:rgba(255,255,255,.04);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.btn.s:hover{border-color:rgba(255,255,255,.5)}
+.btn.o{background:var(--tinta);color:var(--blanco);box-shadow:0 16px 40px rgba(27,33,71,.28)}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,10,26,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.marca{display:flex;align-items:center;gap:14px}
+.marca i{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--blanco);color:var(--tinta);font:700 12px/.95 var(--sans);font-style:normal;font-stretch:62%;text-align:center;letter-spacing:.02em;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.marca span{font:500 12px/1.25 var(--sans);font-stretch:88%;letter-spacing:.3em;text-transform:uppercase}
+.marca span small{display:block;font-size:10px;color:var(--niebla);letter-spacing:.34em}
+.top nav{display:flex;gap:30px;margin-left:auto;font:500 12px/1 var(--sans);font-stretch:88%;letter-spacing:.24em;text-transform:uppercase;color:var(--niebla)}
+.top nav a{transition:color .3s}.top nav a:hover{color:var(--blanco)}
+.top .btn{min-height:44px;padding:0 22px;font-size:12px}
+@media(max-width:960px){.top nav{display:none}.top .wrap{height:66px;gap:12px}.top .btn{margin-left:auto;min-height:40px;padding:0 16px;letter-spacing:.12em}.marca span small{display:none}}
+@media(max-width:420px){.marca span{display:none}}
+.hero{position:relative;padding:clamp(34px,5.5vw,84px) 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(60% 55% at 78% 30%,rgba(86,104,255,.34),transparent 70%),
+ radial-gradient(45% 50% at 8% 88%,rgba(217,183,122,.16),transparent 70%),
+ radial-gradient(70% 60% at 50% 0%,rgba(27,33,71,.9),transparent 75%)}
+.hero .dos{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(50px,8vw,124px);line-height:.95;margin:22px 0 26px}
+.hero p{max-width:31em;color:rgba(255,255,255,.76);font-size:clamp(17px,1.45vw,20px)}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.esc{position:relative;justify-self:center;width:min(430px,86vw);padding-bottom:34px}
+.arco{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--linea2);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 10px rgba(255,255,255,.03)}
+.arco img{width:100%;height:100%;object-fit:cover}
+.flot{position:absolute;border-radius:16px;overflow:hidden;border:1px solid var(--linea2);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.flot img{width:100%;height:100%;object-fit:cover}
+.f1{left:-17%;bottom:6%;width:46%;aspect-ratio:16/11}
+.f2{right:-13%;top:16%;width:38%;aspect-ratio:1/1}
+.sello{position:absolute;right:-6%;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;background:rgba(14,20,51,.78);border:1px solid var(--linea2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:500 11px/1.35 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.sello i{width:9px;height:9px;border-radius:50%;background:var(--champan);box-shadow:0 0 0 5px rgba(217,183,122,.18);flex:none}
+.sello small{display:block;color:var(--niebla);font-size:10px;letter-spacing:.2em}
+.datos{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,48px);margin-top:clamp(40px,6vw,84px);padding:26px 0 34px;border-top:1px solid var(--linea)}
+.datos b{display:block;white-space:nowrap;font:400 clamp(34px,4.2vw,58px)/1 var(--serif);letter-spacing:-.02em}
+.datos span{display:block;margin-top:10px;color:var(--niebla);font-size:14px;line-height:1.45;max-width:17em}
+@media(max-width:960px){.hero .dos{grid-template-columns:1fr}.esc{width:min(330px,74vw);margin-top:8px}.datos{grid-template-columns:repeat(2,1fr)}}
+.marcas{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:26px 0;background:var(--indigo)}
+.marcas .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px}
+.marcas ul{display:flex;flex-wrap:wrap;gap:8px 34px;list-style:none;font:400 italic clamp(19px,2vw,25px)/1.2 var(--serif)}
+section{position:relative;padding:clamp(64px,9vw,136px) 0}
+.cab{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:18px 48px;margin-bottom:clamp(28px,4vw,56px)}
+.cab .et{display:block;margin-bottom:18px}
+.cab p{color:rgba(255,255,255,.72);max-width:30em;justify-self:end}
+@media(max-width:860px){.cab{grid-template-columns:1fr}.cab p{justify-self:start}}
+.claro{background:var(--marfil);color:var(--tinta)}
+.claro .et{color:var(--pizarra)}.claro .et b{color:var(--tinta)}
+.claro h2 em{color:var(--tinta)}
+.claro .cab p{color:var(--pizarra)}
+#proyectos{background:radial-gradient(50% 40% at 90% 0%,rgba(86,104,255,.16),transparent 70%),var(--noche)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filtros button{min-height:44px;padding:0 20px;border:1px solid var(--linea);border-radius:999px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--niebla);background:rgba(255,255,255,.04);transition:all .3s var(--suave)}
+.filtros button:hover{border-color:var(--linea2);color:var(--blanco)}
+.filtros button[aria-pressed=true]{background:var(--blanco);color:var(--tinta);border-color:var(--blanco);box-shadow:0 10px 28px rgba(255,255,255,.14)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.caso{position:relative;display:block;text-align:left;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--linea);background:var(--indigo);transition:transform .5s var(--suave),border-color .4s,box-shadow .5s}
+.caso:hover{transform:translateY(-6px);border-color:var(--linea2);box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.caso figure{position:absolute;inset:0 0 38% 0;overflow:hidden}
+.caso img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--suave)}
+.caso:hover img{transform:scale(1.05)}
+.caso figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,51,0) 45%,#0E1433 100%)}
+.caso .c{position:absolute;left:0;right:0;bottom:0;padding:0 24px 24px;display:flex;flex-direction:column;gap:10px}
+.caso .et{font-size:11px;letter-spacing:.24em}
+.caso h3{font-size:clamp(26px,2.3vw,32px);line-height:1.05}
+.caso p{color:rgba(255,255,255,.72);font-size:15px;line-height:1.5}
+.caso .ver{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--champan);padding-top:6px}
+.mas{margin-top:44px;border-top:1px solid var(--linea)}
+.mas li{display:grid;grid-template-columns:190px 1fr 1.5fr;gap:6px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--linea);list-style:none}
+.mas li b{font:400 22px/1.2 var(--serif)}
+.mas li span:last-child{color:rgba(255,255,255,.72);font-size:15px}
+@media(max-width:760px){.mas li{grid-template-columns:1fr}}
+.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(27,33,71,.18)}
+.serv article{padding:34px 30px 38px 0;border-bottom:1px solid rgba(27,33,71,.18)}
+.serv article:not(:nth-child(3n+1)){padding-left:30px;border-left:1px solid rgba(27,33,71,.18)}
+.serv .n{font:400 italic 22px/1 var(--serif);color:var(--pizarra)}
+.serv h3{font-size:30px;margin:16px 0 12px}
+.serv p{color:var(--pizarra);font-size:16px}
+@media(max-width:900px){.serv{grid-template-columns:1fr}.serv article,.serv article:not(:nth-child(3n+1)){padding:28px 0;border-left:0}}
+#tecnica{background:radial-gradient(55% 50% at 0% 100%,rgba(217,183,122,.12),transparent 70%),var(--indigo)}
+.tec{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
+.tec figure img{width:100%;border-radius:var(--r);border:1px solid var(--linea);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.tec figcaption{margin-top:12px;color:var(--niebla);font-size:13px}
+.rider div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--linea)}
+.rider div:first-child{border-top:1px solid var(--linea)}
+.rider dt{padding-top:7px}
+.rider dd{font:400 21px/1.25 var(--serif)}
+.rider dd small{display:block;margin-top:6px;font:300 14px/1.4 var(--sans);color:var(--niebla)}
+@media(max-width:900px){.tec{grid-template-columns:1fr}.rider div{grid-template-columns:1fr;gap:6px}}
+.pasos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid rgba(27,33,71,.18);counter-reset:p}
+.pasos li{list-style:none;padding:28px 18px 8px 0}
+.pasos li::before{counter-increment:p;content:counter(p,decimal-leading-zero);display:block;font:400 italic 30px/1 var(--serif);color:var(--pizarra)}
+.pasos b{display:block;font:400 25px/1.1 var(--serif);margin:16px 0 8px}
+.pasos span{color:var(--pizarra);font-size:15px;line-height:1.5;display:block}
+@media(max-width:1040px){.pasos{grid-template-columns:repeat(2,1fr)}}
+#nosotros{background:radial-gradient(45% 55% at 20% 40%,rgba(217,183,122,.16),transparent 70%),var(--noche)}
+.premio{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.premio>img{width:min(340px,74vw);border-radius:999px 999px var(--r) var(--r);border:1px solid var(--linea2);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.premio p{color:rgba(255,255,255,.76);max-width:34em;margin-top:20px}
+.equipo{margin-top:30px;display:flex;gap:18px;align-items:center;padding-top:26px;border-top:1px solid var(--linea)}
+.equipo img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 42%;border:1px solid var(--linea2)}
+.equipo span{color:var(--niebla);font-size:15px;max-width:24em}
+@media(max-width:820px){.premio{grid-template-columns:1fr}}
+.contacto{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,80px);align-items:start}
+.contacto p{color:var(--pizarra);margin:22px 0 28px;max-width:28em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--blanco);border-radius:var(--r);padding:clamp(22px,3vw,36px);box-shadow:0 30px 70px rgba(27,33,71,.14)}
 .contacto>*,form>*{min-width:0}
-input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--linea);border-radius:4px;background:#0B0C0E;color:var(--blanco);font:400 16px var(--txt)}
-textarea{min-height:88px;resize:vertical}
-form .btn{grid-column:1/-1;justify-content:center}
-form small{grid-column:1/-1;color:var(--humo);font-size:13px}
+label{display:flex;flex-direction:column;gap:8px;font:500 11px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pizarra)}
+label.w{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid rgba(27,33,71,.2);border-radius:12px;background:var(--marfil);color:var(--tinta);font:400 16px var(--sans);letter-spacing:0;text-transform:none}
+input::placeholder,textarea::placeholder{color:var(--pizarra)}
+textarea{min-height:96px;resize:vertical}
+form .btn{grid-column:1/-1}
+form small{grid-column:1/-1;color:var(--pizarra);font-size:13px}
 @media(max-width:900px){.contacto{grid-template-columns:1fr}form{grid-template-columns:1fr}}
-footer{padding:28px 0 96px;color:var(--humo);font-size:13px}
+footer{padding:34px 0 104px;color:var(--niebla);font-size:13px;border-top:1px solid var(--linea)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
-footer a{color:var(--blanco);text-decoration:underline}
+footer a{color:var(--blanco);text-decoration:underline;text-underline-offset:3px}
 .fijo{display:none}
-@media(max-width:900px){.fijo{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center;box-shadow:0 8px 30px #0B0C0E}}
-/* ficha */
-dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100vh - 24px);margin:auto;border:1px solid var(--linea);border-radius:6px;background:var(--panel);color:var(--blanco);padding:0;overflow:auto}
-dialog::backdrop{background:rgba(11,12,14,.86)}
+@media(max-width:960px){.fijo{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.6)}}
+dialog{width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 24px);margin:auto;border:1px solid var(--linea2);border-radius:24px;background:var(--indigo);color:var(--blanco);padding:0;overflow:auto;box-shadow:0 50px 120px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(7,10,26,.82);backdrop-filter:blur(8px)}
 .ficha{display:grid;grid-template-columns:1fr 1fr}
-.ficha figure{background:#0B0C0E;display:grid;place-items:center}
+.ficha figure{background:var(--noche);display:grid;place-items:center}
 .ficha img{width:100%;max-height:70vh;object-fit:contain}
-.ficha .t{padding:26px}
-.ficha h3{font-size:40px;margin:10px 0 14px}
-.ficha h4{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--senal);margin:16px 0 6px}
-.ficha p,.ficha li{color:var(--humo);font-size:15px}
+.ficha .t{padding:clamp(24px,3vw,40px)}
+.ficha h3{font-size:clamp(32px,3.4vw,44px);margin:14px 0 8px}
+.ficha h4{font:500 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--champan);margin:22px 0 8px}
+.ficha p,.ficha li{color:rgba(255,255,255,.78);font-size:16px}
 .ficha ul{padding-left:18px}
-.ficha .x{position:sticky;top:10px;float:right;margin:10px;width:44px;height:44px;border-radius:50%;background:var(--blanco);color:var(--tinta);font-size:20px;z-index:2}
-.ficha .btn{margin-top:20px}
+.ficha .x{position:sticky;top:12px;float:right;margin:12px;width:46px;height:46px;border-radius:50%;background:var(--blanco);color:var(--tinta);font-size:20px;z-index:2}
+.ficha .btn{margin-top:26px}
 @media(max-width:760px){.ficha{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caso img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="marca" href="#inicio" data-rol="logo" aria-label="Bajo Control Eventos, inicio"><i aria-hidden="true">BAJO<br>CTRL</i>Bajo Control <span style="color:var(--humo)">Eventos</span></a>
+  <a class="marca" href="#inicio" data-rol="logo" aria-label="Bajo Control Eventos, inicio"><i aria-hidden="true">BAJO<br>CTRL</i><span>Bajo Control<small>Eventos</small></span></a>
   <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#tecnica">Técnica</a><a href="#proceso">Proceso</a><a href="#nosotros">Nosotros</a></nav>
-  <span class="mono tc" id="tc" aria-hidden="true">00:00:00:00</span>
-  <a class="btn p" href="#contacto">Cotiza tu evento</a>
+  <a class="btn p" href="#contacto">Cotizar</a>
 </div></header>
 
 <main id="inicio">
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap dos">
   <div>
-    <div class="mono estado"><span class="dot"></span>Quito · Guayaquil · todo el Ecuador</div>
-    <h1 data-rol="titular">Lo tenemos<br><em>bajo control.</em></h1>
-    <p><b>Producción integral de eventos 360°.</b> Concepto, técnica, montaje, artistas y permisos con un solo equipo: festivales, eventos corporativos y experiencias de marca.</p>
+    <span class="et"><b>Quito · Guayaquil</b>Producción integral de eventos 360°</span>
+    <h1 data-rol="titular">Lo tenemos <em>bajo control.</em></h1>
+    <p>Concepto, técnica, montaje, artistas y permisos con un solo equipo. Festivales, eventos corporativos y experiencias de marca que salen como se planearon.</p>
     <div class="acc"><a class="btn p" href="#contacto" data-rol="cta">Cotiza tu evento</a><a class="btn s" href="#proyectos">Ver proyectos</a></div>
   </div>
-  <div class="mosaico" aria-label="Eventos producidos por Bajo Control">
-    <img class="m1" data-rol="imagen" src="fotos/grancava_samborondon.jpg" alt="Escenario al aire libre de Gran Cava 2026 con pantallas de Supermaxi">
-    <img class="m2" src="fotos/corona_quito.jpg" alt="Escenario de Corona Sunset Sessions Quito con estrella central de luz">
-    <img class="m3" src="fotos/shotme.jpg" alt="Pantalla curva colgante y haces de luz en la fiesta Shot Me">
-    <img class="m4" src="fotos/megapromo.jpg" alt="Escenario con pantallas LED de la Mega Promo de Supermaxi y Akí">
-    <img class="m5" src="fotos/concierto_rojo.jpg" alt="Público frente a un escenario con estructura y pantallas montado por Bajo Control">
+  <div class="esc">
+    <div class="arco"><img data-rol="imagen" src="fotos/unfold.jpg" alt="Banda en vivo sobre un escenario con pantalla LED e iluminación montados por Bajo Control"></div>
+    <div class="flot f1"><img src="fotos/grancava_samborondon.jpg" alt="Escenario al aire libre de Gran Cava 2026 con pantallas de Supermaxi"></div>
+    <div class="flot f2"><img src="fotos/concierto_rojo.jpg" alt="Público frente a un escenario con estructura y pantallas montado por Bajo Control"></div>
+    <div class="sello"><i></i><span>Premios LAWA 2026<small>Mejor producción técnica</small></span></div>
   </div>
+</div>
+<div class="wrap"><div class="datos">
+  <div><b>7.500 m²</b><span>en Expo Favorita, con más de 350 proveedores coordinados en menos de 30 días.</span></div>
+  <div><b>+80</b><span>stands en Gran Cava Supermaxi Quito, una semana después de Samborondón.</span></div>
+  <div><b>+200</b><span>personas durante 5 días para Corona Sunset Sessions Quito.</span></div>
+  <div><b>40 × 8 m</b><span>de video mapping integrados con más de 110 m² de pantallas LED.</span></div>
 </div></div>
+</div>
 
-<div class="marcas"><div class="wrap"><span class="mono">Marcas que nos han confiado su evento</span>
+<div class="marcas"><div class="wrap"><span class="et">Nos han confiado su evento</span>
   <ul><li>Corporación Favorita</li><li>Supermaxi</li><li>Akí</li><li>Corona</li><li>Pilsener Light</li><li>Banco Pichincha · Crisfe</li><li>Ekos</li><li>HealthBird</li></ul>
 </div></div>
 
-<section aria-labelledby="t-cifras"><div class="wrap">
-  <div class="cab"><div><span class="mono">Cue 01 · escala</span><h2 id="t-cifras">Eventos grandes,<br>sin sorpresas</h2></div><p>Cada cifra sale de un proyecto real que montamos y entregamos a tiempo.</p></div>
-  <div class="cifras">
-    <div><b>7.500 m²</b><span>de experiencia en Expo Favorita, con más de 350 proveedores coordinados en menos de 30 días.</span></div>
-    <div><b>+80</b><span>stands coordinados en Gran Cava Supermaxi Quito, una semana después de la edición de Samborondón.</span></div>
-    <div><b>+200</b><span>personas trabajando durante 5 días para Corona Sunset Sessions Quito.</span></div>
-    <div><b>40 × 8 m</b><span>de video mapping integrados con más de 110 m² de pantallas LED en un solo show.</span></div>
-  </div>
-</div></section>
-
 <section id="proyectos" aria-labelledby="t-proy"><div class="wrap">
-  <div class="cab"><div><span class="mono">Cue 02 · proyectos</span><h2 id="t-proy">Del render<br>a la realidad</h2></div><p>Elige un tipo de evento y abre cada proyecto para ver el reto, lo que hicimos y sus cifras.</p></div>
+  <div class="cab"><div><span class="et"><b>01</b>Proyectos</span><h2 id="t-proy">Del render <em>a la realidad</em></h2></div><p>Elige un tipo de evento y abre cada proyecto para ver el reto, lo que hicimos y sus cifras.</p></div>
   <div class="filtros" role="group" aria-label="Filtrar proyectos" id="filtros"></div>
   <div class="grid" id="grid"></div>
   <ul class="mas" id="mas" aria-label="Más proyectos"></ul>
 </div></section>
 
-<section id="servicios" aria-labelledby="t-serv"><div class="wrap">
-  <div class="cab"><div><span class="mono">Cue 03 · servicios</span><h2 id="t-serv">Un solo equipo<br>para todo el evento</h2></div><p>Contratas una productora y no seis proveedores: nosotros respondemos por el resultado completo.</p></div>
+<section id="servicios" class="claro" aria-labelledby="t-serv"><div class="wrap">
+  <div class="cab"><div><span class="et"><b>02</b>Servicios</span><h2 id="t-serv">Un solo equipo para <em>todo el evento</em></h2></div><p>Contratas una productora y no seis proveedores: nosotros respondemos por el resultado completo.</p></div>
   <div class="serv">
-    <article><span class="mono">01</span><h3>Concepto y creatividad</h3><p>Idea del evento, diseño de espacios y renders para aprobar antes de construir.</p></article>
-    <article><span class="mono">02</span><h3>Producción técnica</h3><p>Audio, video, iluminación, pantallas LED, mapping, estructuras y rigging, con operación en vivo.</p></article>
-    <article><span class="mono">03</span><h3>Montaje y ambientación</h3><p>Escenarios, stands, mobiliario y decoración, con montaje y desmontaje en el tiempo acordado.</p></article>
-    <article><span class="mono">04</span><h3>Artistas y show</h3><p>Booking de artistas locales e internacionales, guion técnico y dirección de escenario.</p></article>
-    <article><span class="mono">05</span><h3>Permisos y logística</h3><p>Gestión de permisos, proveedores, accesos, graderíos y personal de campo.</p></article>
-    <article><span class="mono">06</span><h3>Experiencias de marca</h3><p>Activaciones BTL, lanzamientos y ferias, incluida la venta de espacios a marcas participantes.</p></article>
+    <article><span class="n">01</span><h3>Concepto y creatividad</h3><p>Idea del evento, diseño de espacios y renders para aprobar antes de construir.</p></article>
+    <article><span class="n">02</span><h3>Producción técnica</h3><p>Audio, video, iluminación, pantallas LED, mapping, estructuras y rigging, con operación en vivo.</p></article>
+    <article><span class="n">03</span><h3>Montaje y ambientación</h3><p>Escenarios, stands, mobiliario y decoración, con montaje y desmontaje en el tiempo acordado.</p></article>
+    <article><span class="n">04</span><h3>Artistas y show</h3><p>Booking de artistas locales e internacionales, guion técnico y dirección de escenario.</p></article>
+    <article><span class="n">05</span><h3>Permisos y logística</h3><p>Gestión de permisos, proveedores, accesos, graderíos y personal de campo.</p></article>
+    <article><span class="n">06</span><h3>Experiencias de marca</h3><p>Activaciones BTL, lanzamientos y ferias, incluida la venta de espacios a marcas participantes.</p></article>
   </div>
 </div></section>
 
 <section id="tecnica" aria-labelledby="t-tec"><div class="wrap">
-  <div class="cab"><div><span class="mono">Cue 04 · técnica</span><h2 id="t-tec">La técnica<br>es nuestra</h2></div><p>Lo que ya instalamos en eventos reales. La lista completa de equipos se envía con cada cotización.</p></div>
+  <div class="cab"><div><span class="et"><b>03</b>Técnica</span><h2 id="t-tec">La técnica <em>es nuestra</em></h2></div><p>Lo que ya instalamos en eventos reales. La lista completa de equipos se envía con cada cotización.</p></div>
   <div class="tec">
     <figure><img src="fotos/equipo_cases.jpg" alt="Equipo técnico de Bajo Control junto a decenas de cajas de equipos con el logo de la empresa" loading="lazy"><figcaption>Equipo técnico y cajas de equipos de Bajo Control antes de un montaje.</figcaption></figure>
     <dl class="rider">
-      <div><dt class="mono">Video</dt><dd>Pantallas LED pitch 2, curvas y con ángulos de 90° sin separaciones<small>Más de 110 m² en un solo evento</small></dd></div>
-      <div><dt class="mono">Mapping</dt><dd>Proyección de 40 × 8 m con 8 proyectores de 7.000 lúmenes<small>Integrada con las pantallas LED del mismo show</small></dd></div>
-      <div><dt class="mono">Audio</dt><dd>Line array K-Array serie Mugello y audio 360° sobre red Dante<small>Usado en un evento de más de 2.500 personas</small></dd></div>
-      <div><dt class="mono">Luces</dt><dd>Más de 150 luminarias profesionales en un solo montaje<small>Diseño y operación en vivo</small></dd></div>
-      <div><dt class="mono">Rigging</dt><dd>Más de 40 motores de 1 tonelada y estructuras a medida<small>Montajes en carpas de 25 × 50 m</small></dd></div>
+      <div><dt class="et">Video</dt><dd>Pantallas LED pitch 2, curvas y con ángulos de 90° sin separaciones<small>Más de 110 m² en un solo evento</small></dd></div>
+      <div><dt class="et">Mapping</dt><dd>Proyección de 40 × 8 m con 8 proyectores de 7.000 lúmenes<small>Integrada con las pantallas LED del mismo show</small></dd></div>
+      <div><dt class="et">Audio</dt><dd>Line array K-Array serie Mugello y audio 360° sobre red Dante<small>Usado en un evento de más de 2.500 personas</small></dd></div>
+      <div><dt class="et">Luces</dt><dd>Más de 150 luminarias profesionales en un solo montaje<small>Diseño y operación en vivo</small></dd></div>
+      <div><dt class="et">Rigging</dt><dd>Más de 40 motores de 1 tonelada y estructuras a medida<small>Montajes en carpas de 25 × 50 m</small></dd></div>
     </dl>
   </div>
 </div></section>
 
-<section id="proceso" aria-labelledby="t-proc"><div class="wrap">
-  <div class="cab"><div><span class="mono">Cue 05 · proceso</span><h2 id="t-proc">Seis pasos,<br>un responsable</h2></div><p>Sabes qué pasa en cada etapa y quién responde, desde la primera llamada hasta el desmontaje.</p></div>
+<section id="proceso" class="claro" aria-labelledby="t-proc"><div class="wrap">
+  <div class="cab"><div><span class="et"><b>04</b>Proceso</span><h2 id="t-proc">Seis pasos, <em>un responsable</em></h2></div><p>Sabes qué pasa en cada etapa y quién responde, desde la primera llamada hasta el desmontaje.</p></div>
   <ol class="pasos">
     <li><b>Brief</b><span>Objetivo, fecha, lugar y presupuesto en una llamada.</span></li>
     <li><b>Concepto</b><span>Propuesta creativa y renders para aprobar.</span></li>
@@ -239,18 +253,18 @@ dialog::backdrop{background:rgba(11,12,14,.86)}
 
 <section id="nosotros" aria-labelledby="t-prem"><div class="wrap premio">
   <img src="fotos/premios_lawa.jpg" alt="Dos trofeos de los Latin American Wedding and MICE Awards 2026 a nombre de Bajo Control Eventos" loading="lazy">
-  <div><span class="mono" style="color:var(--senal)">Cue 06 · reconocimiento</span>
-    <h2 id="t-prem" style="margin-top:12px">Mejor producción técnica 2026</h2>
+  <div><span class="et"><b>05</b>Reconocimiento</span>
+    <h2 id="t-prem" style="margin-top:18px">Mejor producción técnica <em>2026</em></h2>
     <p>Los Latin American Wedding &amp; MICE Awards premiaron a Bajo Control Eventos como Mejor Producción Técnica para Bodas y Eventos, en Quito y en Ecuador.</p>
     <div class="equipo"><img src="fotos/favorita_equipo.jpg" alt="Equipo de Bajo Control Eventos en el escenario al cierre de un evento" loading="lazy"><span>Detrás de cada evento hay un equipo completo de producción, técnica y campo.</span></div>
   </div>
 </div></section>
 
-<section id="contacto" aria-labelledby="t-cont" style="border-bottom:0"><div class="wrap contacto">
-  <div><span class="mono" style="color:var(--senal)">Cue 07 · tu evento</span>
-    <h2 id="t-cont" style="margin-top:12px">Cuéntanos<br>tu evento. <em>Lo demás, bajo control.</em></h2>
+<section id="contacto" class="claro" aria-labelledby="t-cont"><div class="wrap contacto">
+  <div><span class="et"><b>06</b>Tu evento</span>
+    <h2 id="t-cont" style="margin-top:18px">Cuéntanos tu evento. <em>Lo demás, bajo control.</em></h2>
     <p>Llena cuatro datos y te respondemos por WhatsApp con los siguientes pasos. Si prefieres, escríbenos directo.</p>
-    <a class="btn s" href="https://wa.link/3fxbqz" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <a class="btn o" href="https://wa.link/3fxbqz" target="_blank" rel="noopener">Escribir por WhatsApp</a>
   </div>
   <form id="brief" novalidate>
     <label>Tipo de evento<select name="tipo"><option>Evento corporativo</option><option>Festival o concierto</option><option>Lanzamiento o activación de marca</option><option>Feria o exposición</option><option>Evento social</option></select></label>
@@ -258,7 +272,7 @@ dialog::backdrop{background:rgba(11,12,14,.86)}
     <label>Fecha estimada<input name="fecha" placeholder="Marzo 2027"></label>
     <label>Asistentes<input name="asistentes" inputmode="numeric" placeholder="500"></label>
     <label class="w">Qué necesitas<textarea name="detalle" placeholder="Escenario, pantallas, sonido, montaje, artistas…"></textarea></label>
-    <button class="btn p" type="submit">Enviar por WhatsApp</button>
+    <button class="btn o" type="submit">Enviar por WhatsApp</button>
     <small>Se abre WhatsApp con tu mensaje listo. No guardamos tus datos en esta página.</small>
   </form>
 </div></section>
@@ -273,7 +287,7 @@ dialog::backdrop{background:rgba(11,12,14,.86)}
 <dialog id="dlg" aria-labelledby="f-t"><div class="ficha">
   <figure><img id="f-img" src="" alt=""></figure>
   <div class="t"><button class="x" id="f-x" aria-label="Cerrar">×</button>
-    <span class="mono" id="f-cat" style="color:var(--senal)"></span><h3 id="f-t"></h3>
+    <span class="et" id="f-cat"></span><h3 id="f-t"></h3>
     <h4>El reto</h4><p id="f-reto"></p><h4>Lo que hicimos</h4><ul id="f-hizo"></ul><h4>En cifras</h4><ul id="f-cif"></ul>
     <a class="btn p" href="#contacto" id="f-cta">Quiero un evento así</a></div>
 </div></dialog>
@@ -286,8 +300,8 @@ const $=s=>document.querySelector(s),grid=$("#grid"),fil=$("#filtros"),dlg=$("#d
 let act="Todos";
 function pinta(){
   fil.innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===act}">${c}</button>`).join("");
-  grid.innerHTML=P.filter(p=>act==="Todos"||p.cat===act).map(p=>`<button type="button" class="caso" data-id="${p.id}"><figure><img src="fotos/${p.foto}.jpg" alt="${p.alt}" loading="lazy"></figure><span class="c"><span class="mono">${p.cat} · ${p.lugar} · ${p.anio}</span><h3>${p.t}</h3><p>${p.res}</p><span class="ver">Ver proyecto →</span></span></button>`).join("");
-  $("#mas").innerHTML=MAS.filter(m=>act==="Todos"||m[0]===act).map(m=>`<li><span class="mono">${m[0]} · ${m[3]}</span><b>${m[1]}</b><span>${m[2]}</span></li>`).join("");
+  grid.innerHTML=P.filter(p=>act==="Todos"||p.cat===act).map(p=>`<button type="button" class="caso" data-id="${p.id}"><figure><img src="fotos/${p.foto}.jpg" alt="${p.alt}" loading="lazy"></figure><span class="c"><span class="et">${p.cat} · ${p.lugar} · ${p.anio}</span><h3>${p.t}</h3><p>${p.res}</p><span class="ver">Ver proyecto →</span></span></button>`).join("");
+  $("#mas").innerHTML=MAS.filter(m=>act==="Todos"||m[0]===act).map(m=>`<li><span class="et">${m[0]} · ${m[3]}</span><b>${m[1]}</b><span>${m[2]}</span></li>`).join("");
 }
 fil.addEventListener("click",e=>{const b=e.target.closest("button");if(b){act=b.textContent;pinta()}});
 grid.addEventListener("click",e=>{const b=e.target.closest(".caso");if(!b)return;const p=P.find(x=>x.id===b.dataset.id);
@@ -298,8 +312,6 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 $("#brief").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target),v=k=>(d.get(k)||"").toString().trim();
   const m=["Hola, quiero cotizar un evento con Bajo Control.","Tipo: "+v("tipo"),v("ciudad")&&"Ciudad: "+v("ciudad"),v("fecha")&&"Fecha: "+v("fecha"),v("asistentes")&&"Asistentes: "+v("asistentes"),v("detalle")&&"Necesito: "+v("detalle")].filter(Boolean).join("\n");
   window.open("https://wa.me/593967788610?text="+encodeURIComponent(m),"_blank","noopener")});
-const tc=$("#tc"),t0=performance.now(),z=n=>String(n).padStart(2,"0");
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)(function r(){const s=(performance.now()-t0)/1000;tc.textContent=z(Math.floor(s/3600))+":"+z(Math.floor(s/60)%60)+":"+z(Math.floor(s)%60)+":"+z(Math.floor(s*25)%25);requestAnimationFrame(r)})();
 pinta();
 </script>
 </body>
